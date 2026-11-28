@@ -32,7 +32,7 @@ The language model that writes the CAD code runs on printpal.io; the generated c
 
 - Help: https://printpal.io/help
 - Issues: https://github.com/printpal-io/printpal-freecad/issues
-- Email: support@printpal.io
+- Email: info@printpal.io
 
 ## License
 

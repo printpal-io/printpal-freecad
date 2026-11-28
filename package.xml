@@ -4,7 +4,7 @@
   <description>Describe a part and the PrintPal AI CAD agent designs it, checks it for 3D printing and adds it to your document as an exact solid with editable parameters. Uses credits from your PrintPal account.</description>
   <version>1.0.0</version>
   <date>2026-11-10</date>
-  <maintainer email="support@printpal.io">PrintPal</maintainer>
+  <maintainer email="info@printpal.io">PrintPal</maintainer>
   <license>LGPL-2.1-or-later</license>
   <url type="website">https://printpal.io/help</url>
   <url type="repository" branch="main">https://github.com/printpal-io/printpal-freecad</url>
