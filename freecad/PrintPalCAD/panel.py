@@ -7,10 +7,7 @@ import time
 import FreeCAD as App
 import FreeCADGui as Gui
 
-try:
-    from PySide import QtCore, QtGui, QtWidgets
-except ImportError:  # pragma: no cover - FreeCAD always ships the PySide shim
-    from PySide6 import QtCore, QtGui, QtWidgets
+from PySide import QtCore, QtGui, QtWidgets
 
 from . import controller as c
 

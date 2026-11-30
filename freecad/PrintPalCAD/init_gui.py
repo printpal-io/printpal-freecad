@@ -6,16 +6,19 @@ import os
 
 import FreeCADGui as Gui
 
+ICONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'resources', 'icons')
+ICON = os.path.join(ICONS, 'printpal.svg')
+
+Gui.addIconPath(ICONS)
+
 
 class _OpenPanel:
     def GetResources(self):
-        import printpal_freecad
-        icon = os.path.join(os.path.dirname(os.path.dirname(printpal_freecad.__file__)), 'resources', 'printpal.png')
-        return {'Pixmap': icon, 'MenuText': 'PrintPal AI CAD',
+        return {'Pixmap': ICON, 'MenuText': 'PrintPal AI CAD', 'CmdType': 'ForEdit',
                 'ToolTip': 'Describe a part and the PrintPal AI CAD agent designs it as an exact solid'}
 
     def Activated(self):
-        from printpal_freecad import panel
+        from . import panel
         panel.show()
 
     def IsActive(self):
@@ -28,18 +31,14 @@ Gui.addCommand('PrintPal_OpenPanel', _OpenPanel())
 class PrintPalWorkbench(Gui.Workbench):
     MenuText = 'PrintPal AI CAD'
     ToolTip = 'Design exact, printable parts by describing them'
-
-    def __init__(self):
-        import printpal_freecad
-        self.__class__.Icon = os.path.join(os.path.dirname(os.path.dirname(printpal_freecad.__file__)),
-                                           'resources', 'printpal.png')
+    Icon = ICON
 
     def Initialize(self):
         self.appendToolbar('PrintPal', ['PrintPal_OpenPanel'])
         self.appendMenu('PrintPal', ['PrintPal_OpenPanel'])
 
     def Activated(self):
-        from printpal_freecad import panel
+        from . import panel
         panel.show()
 
     def GetClassName(self):

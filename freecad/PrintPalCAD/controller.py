@@ -21,11 +21,10 @@ import webbrowser
 
 import FreeCAD as App
 
-from .lib.printpal_cad_client import auth, engine as cad_engine, net, paths, runtime
+from .printpal_cad_client import auth, engine as cad_engine, net, paths, runtime
 
-VERSION = '1.0.0'
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ENGINE_SRC = os.path.join(ROOT, 'engine')
+VERSION = '1.1.0'
+ENGINE_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'engine')
 GROUP = 'PrintPal'
 PARAM_GROUP = 'PrintPal parameters'
 PARAM_PREFIX = 'pp_'

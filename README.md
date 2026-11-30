@@ -2,7 +2,7 @@
 
 Describe a part in plain words and the [PrintPal](https://printpal.io) AI CAD agent designs it, checks it for 3D printing and adds it to your FreeCAD document as an exact solid with editable parameters.
 
-![PrintPal AI CAD](resources/icon.png)
+<img src="freecad/PrintPalCAD/resources/icons/printpal.svg" alt="PrintPal AI CAD" width="96">
 
 ## Features
 
@@ -19,14 +19,18 @@ Describe a part in plain words and the [PrintPal](https://printpal.io) AI CAD ag
 
 ## How it works
 
-Parts are built on your computer. On first use the panel shows the download size and, when you confirm, installs a private CadQuery runtime: Python 3.12 plus the hash-locked packages in `engine/requirements.lock`, installed with [uv](https://github.com/astral-sh/uv) into PrintPal's user data folder. Nothing is installed into FreeCAD's own Python, and the runtime is shared with PrintPal's Fusion 360 and Blender plugins.
+Parts are built on your computer. On first use the panel shows the download size and, when you confirm, installs a private CadQuery runtime: Python 3.12 plus the hash-locked packages in `freecad/PrintPalCAD/engine/requirements.lock`, installed with [uv](https://github.com/astral-sh/uv) into PrintPal's user data folder. Nothing is installed into FreeCAD's own Python, and the runtime is shared with PrintPal's Fusion 360 and Blender plugins.
 
 The language model that writes the CAD code runs on printpal.io; the generated code runs in a sandboxed local worker.
 
 ## Install
 
 - **Addon Manager:** search for *PrintPal AI CAD* (once indexed), or add `https://github.com/printpal-io/printpal-freecad` (branch `main`) as a custom repository.
-- **Manually:** download this repository as a ZIP and extract it into your FreeCAD `Mod` folder as `PrintPalCAD`.
+- **Manually:** download this repository as a ZIP and extract it into your FreeCAD `Mod` folder as `PrintPalCAD`, so that `Mod/PrintPalCAD/package.xml` and `Mod/PrintPalCAD/freecad/PrintPalCAD/` exist.
+
+## Layout
+
+The addon uses FreeCAD's modern namespaced layout: all code lives in the `freecad.PrintPalCAD` package (`freecad/PrintPalCAD/`), with `__init__.py` for console mode (it does nothing there) and `init_gui.py` registering the `PrintPal_OpenPanel` command and the workbench. `freecad/PrintPalCAD/engine/` is not imported by FreeCAD; it is copied into the private CadQuery runtime described above.
 
 ## Support
 
